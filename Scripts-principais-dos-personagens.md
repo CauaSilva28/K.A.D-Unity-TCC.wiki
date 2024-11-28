@@ -1,0 +1,1 @@
+Aqui estarão os script principais dos personagens
