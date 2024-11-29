@@ -49,3 +49,48 @@ O movimento do personagem é controlado por um Character Controller e utiliza as
 Quando o personagem para de correr, a barra de energia começa a se regenerar após um tempo de descanso. Se a barra de energia atingir zero, a corrida é automaticamente cancelada, e o personagem retorna à velocidade normal de caminhada.
 
 ## Animações
+
+```C#
+    void Update()
+    {
+        if(!morrendo){
+            anim.SetInteger("transition", 0);
+
+            if(Input.GetKey(KeyCode.W)){
+                anim.SetInteger("transition", 1);
+            }
+            if(Input.GetKey(KeyCode.A)){
+                anim.SetInteger("transition", 3);
+            }
+            if(Input.GetKey(KeyCode.D)){
+                anim.SetInteger("transition", 4);
+            }
+            if(Input.GetKey(KeyCode.S)){
+                anim.SetInteger("transition", 5);
+            }
+
+            if(!movePerso.cansou){
+                if(Input.GetKey(KeyCode.W) && Input.GetKey(KeyCode.LeftShift)){
+                    anim.SetInteger("transition", 2);
+                }
+                if(Input.GetKey(KeyCode.S) && Input.GetKey(KeyCode.LeftShift)){
+                    anim.SetInteger("transition", 6);
+                }
+            }
+            
+            if (Input.GetMouseButtonDown(0))
+            {
+                if(ferramenta.activeSelf){
+                    anim.SetTrigger("attack");
+                    anim.SetInteger("transition", 7);
+                }
+                else{
+                    anim.SetTrigger("attack");
+                    anim.SetInteger("transition", 8);
+                }
+            }
+        }
+    }
+```
+
+Foi criado um script separado para o controle das animações dos personagens, nele possui estruturas de condições que verificam as teclas e botões apertados, para que assim, ative a respectiva animação. Se nada estiver sendo pressionado, a animação de parado ativará.
