@@ -1,1 +1,2 @@
-Aqui estarão os scripts principais fase 1
+# Scripts principais fase 1
+
