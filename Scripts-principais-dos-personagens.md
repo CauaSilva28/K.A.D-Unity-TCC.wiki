@@ -343,4 +343,72 @@ O "Ataque2" realiza os mesmo comandos que o primeiro, mas ocorre em outra anima�
     }
 ```
 
-O personagem possui outra animação para o ataque especial.
+O personagem possui outra animação para o ataque especial. Ao clicar na tecla referente, um colisor com o trigger é ativado em volta do player, todos os inimigos que estiverem dentro dessa área sofrem as consequência do especial, que é uma alta quantidade de dano, junto com o recuo. A função "FimEspecial" limpa os inimigos e desativa a área em volta do player.
+
+## Derrota do personagem
+
+```C#
+    void Start()
+    {
+        animPerso = GetComponent<AnimacoesPerso>();
+
+        if (postProcessVolume.profile.TryGetSettings(out chromaticAberration) && postProcessVolume.profile.TryGetSettings(out colorGrading))
+        {
+            chromaticAberration.intensity.value = 0.1f;
+            colorGrading.mixerRedOutRedIn.value = 100f;
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(vidaPerso.value <= 0.3f){
+            chromaticAberration.intensity.value = 1f;
+            colorGrading.mixerRedOutRedIn.value = 200f;
+        }
+        else{
+            chromaticAberration.intensity.value = 0.1f;
+            colorGrading.mixerRedOutRedIn.value = 100f;
+        }
+
+        if(vidaPerso.value <= 0){
+            gritoMorte.SetActive(true);
+            animPerso.morrendo = true;
+            animPerso.anim.SetBool("Morrendo", true);
+            SomLevanoDano.SetActive(false);
+            StartCoroutine(Morrendo());
+        }
+    }
+
+    IEnumerator Morrendo(){
+        pauseJogo.perdendo = true;
+        GetComponent<Movimento>().perdendo = true;
+        GetComponent<Atacar>().enabled = false;
+        GetComponent<AnimacoesPerso>().enabled = false;
+        GetComponent<CurarVida>().enabled = false;
+        GetComponent<Rigidbody>().isKinematic = true;
+        gameObject.tag = "Untagged";
+
+        yield return new WaitForSeconds(4f);
+
+        telaTransicao.SetActive(true);
+        telaTransicao.GetComponent<Animator>().SetInteger("transition", 2);
+
+        yield return new WaitForSeconds(5f);
+
+        somGameOver.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        telaGameOver.SetActive(true);
+        telaGameOver.GetComponent<Animator>().SetBool("surgir", true);
+
+        yield return new WaitForSeconds(1f);
+
+        AudioListener.volume = 0;
+    }
+```
+
+Toda vez que o personagem receber ataques inimigos sua barra de vida é diminuída, se chegar a 0, uma função de derrota é executada.
+
+Caso a vida do jogador esteja abaixo de 30%, a câmera sofre uma alteração em suas cores, deixando-a avermelhada.
+
+Na coroutine "Morrendo" está as ações executadas na derrota do personagem separada por intervalos de tempo. Primeiro é tornado verdadeiro as condições de "perdendo" em diferentes códigos, logo em seguida, é desativado todas as propriedades do personagem tornando-o injogável. Após 5 segundos, a animação da tela de game over aparecendo é chamada, e o volume geral do jogo fica igual a 0. Nessa tela de game over possui um botão para reiniciar a fase.
