@@ -85,7 +85,7 @@ Este script exibe mensagens temporárias na interface do usuário quando o jogad
 
 Ele foi utilizado para mostrar os objetivos do jogo e as teclas que devem ser apertadas em determinados momentos.
 
-## Dialogos
+## Diálogos
 
 ```C#
     void Update()
