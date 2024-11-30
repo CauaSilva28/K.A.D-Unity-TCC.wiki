@@ -4,6 +4,10 @@ Foram utilizados diversos scripts que estão presentes em diferentes cenas.
 
 ## Selecionar personagem jogável
 
+<div align="center">
+ <img src="https://github.com/CauaSilva28/K.A.D-Unity-TCC/blob/main/imgWiki/telaPersonagens.jpg" height="400px" />
+</div>
+
 ```C#    
     public void SelecionarJeronimo()
     {
