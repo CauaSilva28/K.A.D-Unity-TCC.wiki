@@ -185,7 +185,7 @@ Este script controla o sistema de diálogos automáticos do jogo. Ele exibe uma 
 ## Pause do jogo
 
 ```C#
-public void volumeMusica(){
+    public void volumeMusica(){
         float volume = barraVolumeMusica.value;
         mixer.SetFloat("musica", Mathf.Log10(volume)*20);
     }
@@ -273,3 +273,38 @@ public void volumeMusica(){
 ```
 
 Este script gerencia o sistema de pausa do jogo. Ele permite pausar e despausar o jogo, exibindo um menu de pausa com opções como ajustar o volume da música, reiniciar a fase, abrir a tela de controles e voltar ao menu principal. Durante a pausa, o tempo do jogo é congelado e todos os áudios são pausados, retomando quando o jogo é despausado. O sistema é ativado/desativado ao pressionar a tecla "Esc".
+
+O volume da música é alterado através de um mixer ligado a um slider.
+
+## Verificar progresso
+
+```C#
+    public GameObject[] fasesTrancada;
+    // Start is called before the first frame update
+    void Start()
+    {
+        if (PlayerPrefs.GetInt("Fase1Completa", 0) == 1)
+        {   
+            fasesTrancada[0].SetActive(false);
+        }
+
+        if (PlayerPrefs.GetInt("Fase2Completa", 0) == 1)
+        {
+            fasesTrancada[1].SetActive(false);
+        }
+
+        if (PlayerPrefs.GetInt("Fase3Completa", 0) == 1)
+        {
+            fasesTrancada[2].SetActive(false);
+        }
+
+        if (PlayerPrefs.GetInt("Fase4Completa", 0) == 1)
+        {
+            fasesTrancada[3].SetActive(false);
+        }
+    }
+```
+
+Este script verifica o progresso do jogador no jogo e desbloqueia fases concluídas. Utilizando o sistema "PlayerPrefs", ele verifica se cada fase foi marcada como concluída (valor 1) e desativa os objetos correspondentes que indicam que a fase está bloqueada. Isso ocorre no início do jogo, permitindo que o jogador acesse apenas as fases já completadas.
+
+Essa função garante que os dados do jogador sejam armazenados de forma segura no sistema, permitindo sua recuperação em sessões futuras.
