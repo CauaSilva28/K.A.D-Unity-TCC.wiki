@@ -1,6 +1,6 @@
 <div align="center">
 
- # Script inimigos
+ # Scripts inimigos
 
  <img src="https://github.com/CauaSilva28/K.A.D-Unity-TCC/blob/main/imgWiki/imgInimigos.png" height="400px" />
 </div>
