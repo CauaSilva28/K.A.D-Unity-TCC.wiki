@@ -1,6 +1,6 @@
 <div align="center">
 
- # Script fase 5
+ # Scripts fase 5
 
  <img src="https://github.com/CauaSilva28/K.A.D-Unity-TCC/blob/main/imgWiki/imgFase5.jpg" height="400px" />
 </div>
